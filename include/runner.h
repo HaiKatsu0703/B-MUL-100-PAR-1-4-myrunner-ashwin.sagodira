@@ -6,6 +6,7 @@
 #include <SFML/System/Time.h>
 
 int background(sfRenderWindow *window, int i);
+int back_clouds(sfRenderWindow *window, int i);
 int clouds(sfRenderWindow *window, int i);
 sfSprite *player(sfRenderWindow *window);
 sfText *score(sfRenderWindow *window);
@@ -20,6 +21,8 @@ struct background
     sfSprite *sprt_cloud1;
     sfTexture *text_cloud2;
     sfSprite *sprt_cloud2;
+    sfTexture *text_backcloud;
+    sfSprite *sprt_backcloud;
 };
 
 struct score
