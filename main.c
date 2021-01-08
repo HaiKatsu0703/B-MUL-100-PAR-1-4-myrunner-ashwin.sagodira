@@ -11,12 +11,14 @@ void windows_is_open(sfRenderWindow *window)
 {
     sfEvent event;
     int i = 1;
-    int z = 1315;
+    int z = 1280;
+    int j = 0;
     while (sfRenderWindow_isOpen(window)) { 
         while (sfRenderWindow_pollEvent(window, &event))
             if (event.type == sfEvtClosed)
                 sfRenderWindow_close(window);
             i = background(window, i);
+            j = back_clouds(window, j);
             z = clouds(window, z);
             player(window);
             score(window);
