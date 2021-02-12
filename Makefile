@@ -6,8 +6,10 @@ OBJ = $(SRC)
 
 NAME =	my_runner
 
-all:
-	gcc -o $(NAME) $(OBJ) -I include -lcsfml-graphics -g
+$(NAME):
+		gcc -o $(NAME) $(OBJ) -I include -lcsfml-graphics -lcsfml-audio -l csfml-system -l csfml-window -g
+
+all:	$(NAME)
 
 clean:
 	rm $(NAME)
@@ -20,5 +22,5 @@ clean:
 
 fclean: clean
 
-re: fclean 
+re: fclean all
 

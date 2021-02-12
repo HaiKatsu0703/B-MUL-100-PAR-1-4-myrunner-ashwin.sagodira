@@ -7,82 +7,77 @@
 
 #include "../include/runner.h"
 
-void back_clouds2(sfRenderWindow *window, int i)
+void back_clouds2(background_s *runner, int i)
 {
     if (i < -1280)
         i += 1280 * 2;
-    struct background back;
     sfVector2f position = {i, 337};
-    back.text_backcloud = sfTexture_createFromFile("images/back_clouds.png", NULL);
-    back.sprt_backcloud = sfSprite_create();
-    sfSprite_setTexture(back.sprt_backcloud, back.text_backcloud, sfTrue);
-    sfSprite_setPosition(back.sprt_backcloud, position);
-    sfRenderWindow_drawSprite(window, back.sprt_backcloud, NULL);
+    runner->text_backcloud = sfTexture_createFromFile(back_clouds_1, NULL);
+    runner->sprt_backcloud = sfSprite_create();
+    sfSprite_setTexture(runner->sprt_backcloud, runner->text_backcloud, sfTrue);
+    sfSprite_setPosition(runner->sprt_backcloud, position);
+    sfRenderWindow_drawSprite(runner->windows, runner->sprt_backcloud, NULL);
 }
 
-int back_clouds(sfRenderWindow *window, int i)
+int back_clouds(background_s *runner, int i)
 {
     if (i < -2560)
         i += 2560;
-    back_clouds2(window, i);
-    struct background back;
+    back_clouds2(runner, i);
     sfVector2f position = {i + 1280, 337};
-    back.text_backcloud = sfTexture_createFromFile("images/back_clouds.png", NULL);
-    back.sprt_backcloud = sfSprite_create();
-    sfSprite_setTexture(back.sprt_backcloud, back.text_backcloud, sfTrue);
-    sfSprite_setPosition(back.sprt_backcloud, position);
-    sfRenderWindow_drawSprite(window, back.sprt_backcloud, NULL);
-    i -= 1;
+    runner->text_backcloud = sfTexture_createFromFile(back_clouds_1, NULL);
+    runner->sprt_backcloud = sfSprite_create();
+    sfSprite_setTexture(runner->sprt_backcloud, runner->text_backcloud, sfTrue);
+    sfSprite_setPosition(runner->sprt_backcloud, position);
+    sfRenderWindow_drawSprite(runner->windows, runner->sprt_backcloud, NULL);
+    i -= 4;
     return i;
 }
 
-int clouds(sfRenderWindow *window, int i)
+int clouds(background_s *runner, int i)
 {
     if (i < -1315)
         i += 1315 * 2;
-    struct background back;
     sfVector2f position = {i, 50};
-    back.text_cloud1 = sfTexture_createFromFile("images/clouds.png", NULL);
-    back.sprt_cloud1 = sfSprite_create();
-    sfSprite_setTexture(back.sprt_cloud1, back.text_cloud1, sfTrue);
-    sfSprite_setPosition(back.sprt_cloud1, position);
-    sfRenderWindow_drawSprite(window, back.sprt_cloud1, NULL);
+    runner->text_cloud1 = sfTexture_createFromFile(clouds_1, NULL);
+    runner->sprt_cloud1 = sfSprite_create();
+    sfSprite_setTexture(runner->sprt_cloud1, runner->text_cloud1, sfTrue);
+    sfSprite_setPosition(runner->sprt_cloud1, position);
+    sfRenderWindow_drawSprite(runner->windows, runner->sprt_cloud1, NULL);
 
     sfVector2f position2 = {i + 575, 150};
-    back.text_cloud2 = sfTexture_createFromFile("images/clouds2.png", NULL);
-    back.sprt_cloud2 = sfSprite_create();
-    sfSprite_setTexture(back.sprt_cloud2, back.text_cloud2, sfTrue);
-    sfSprite_setPosition(back.sprt_cloud2, position2);
-    sfRenderWindow_drawSprite(window, back.sprt_cloud2, NULL);
-    i-= 3;
+    runner->text_cloud2 = sfTexture_createFromFile(clouds_2, NULL);
+    runner->sprt_cloud2 = sfSprite_create();
+    sfSprite_setTexture(runner->sprt_cloud2, runner->text_cloud2, sfTrue);
+    sfSprite_setPosition(runner->sprt_cloud2, position2);
+    sfRenderWindow_drawSprite(runner->windows, runner->sprt_cloud2, NULL);
+    i-= 1;
     return i;
 }
 
-void background1(sfRenderWindow *window, int i)
+void background1(background_s *runner, int i)
 {
     if (i < -1280)
         i += 1280 * 2;
-    struct background back;
     sfVector2f position = {i, 0};
-    back.text_back1 = sfTexture_createFromFile("images/background.png", NULL);
-    back.sprt_back1 = sfSprite_create();
-    sfSprite_setTexture(back.sprt_back1, back.text_back1, sfTrue);
-    sfSprite_setPosition(back.sprt_back1, position);
-    sfRenderWindow_drawSprite(window, back.sprt_back1, NULL);
+    runner->text_back1 = sfTexture_createFromFile(background_1, NULL);
+    runner->sprt_back1 = sfSprite_create();
+    sfSprite_setTexture(runner->sprt_back1, runner->text_back1, sfTrue);
+    sfSprite_setPosition(runner->sprt_back1, position);
+    sfRenderWindow_drawSprite(runner->windows, runner->sprt_back1, NULL);
 }
 
-int background(sfRenderWindow *window, int i)
+int background(background_s *runner, int i)
 {
     if (i <= -2560)
         i += 2560;
-    background1(window, i);
-    struct background back;
+    background1(runner, i);
     sfVector2f position2 = {i + 1280, 0};
-    back.text_back2 = sfTexture_createFromFile("images/background.png", NULL);
-    back.sprt_back2 = sfSprite_create();
-    sfSprite_setTexture(back.sprt_back2, back.text_back2, sfTrue);
-    sfSprite_setPosition(back.sprt_back2, position2);
-    sfRenderWindow_drawSprite(window, back.sprt_back2, NULL);
-    i-= 5;
+    runner->text_back2 = sfTexture_createFromFile(background_1, NULL);
+    runner->sprt_back2 = sfSprite_create();
+    sfSprite_setTexture(runner->sprt_back2, runner->text_back2, sfTrue);
+    sfSprite_setPosition(runner->sprt_back2, position2);
+    sfRenderWindow_drawSprite(runner->windows, runner->sprt_back2, NULL);
+    i-= 10;
     return i;
 }
