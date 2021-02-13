@@ -7,64 +7,84 @@
 
 #include "include/runner.h"
 
-void move_rect(background_s *runner, int offset, int max_value)
+void info()
 {
-    runner->rect_p.top = 0;
-    runner->rect_p.left = offset;
-    runner->rect_p.width = 135;
-    runner->rect_p.height = 135;
+    my_putstr("\n");
+    my_putstr("My_Runner created by Ashwin SAGODIRA with CSFML.\n");
+    my_putstr("\n");
+    my_putstr("USAGE:\n");
+    my_putstr("./my_runner\n");
+    my_putstr("\n");
+    my_putstr("\n");
+    my_putstr("OPTIONS:\n");
+    my_putstr("-h       print the usage\n");
+    my_putstr("\n");
+    my_putstr("USER INTERACTIONS\n");
+    my_putstr("\n");
+    my_putstr("SPACE_KEY         JUMP.\n");
 }
 
-void character(background_s *runner)
+void default_value(background_s *runner, player_s *player)
 {
-    runner->scale_p.x = 2;
-    runner->scale_p.y = 2;
-    runner->position_p.x = -100;
-    runner->position_p.y = 475;
-    runner->text_p = sfTexture_createFromFile(player_run, NULL);
-    animated_p(runner);
-    move_rect(runner, runner->offset, 675);
-    runner->sprite_p = sfSprite_create();
-    sfSprite_setTexture(runner->sprite_p, runner->text_p, sfTrue);
-    sfSprite_setTextureRect(runner->sprite_p, runner->rect_p);
-    sfSprite_setScale(runner->sprite_p, runner->scale_p);
-    sfSprite_setPosition(runner->sprite_p, runner->position_p);
-    sfRenderWindow_drawSprite(runner->windows, runner->sprite_p, NULL);
+    music(runner);
+    runner->clock_bg = sfClock_create();
+    player->clock_jump = sfClock_create();
+    runner->clock_m = sfClock_create();
+    player->clock_score = sfClock_create();
+    player->clock_p = sfClock_create();
+    player->score = 0;
+    runner->offset_m = 768;
+    player->offset = 0;
+    player->status = -1;
+    player->position_p.x = -100;
+    player->position_p.y = 475;
+    runner->position_m.x = 1280;
+    runner->position_m.y = 546;
 }
 
-void game_launch(background_s *runner)
+void game_launch(background_s *runner, player_s *player)
 {
+    if (sfKeyboard_isKeyPressed(sfKeySpace) == sfTrue) {
+        jump(runner);
+    }
     background_parallax(runner);
-    character(runner);
-    score(runner);
+    character(runner, player);
+    score_parallax(runner, player);
+    mob(runner);
+    runner->position_m.x -= 5;
 }
 
-void windows_is_open(background_s *runner)
+void windows_is_open(background_s *runner, player_s *player)
 {
     sfEvent event;
     int z = 1280;
     int j = 0;
-    //music(runner);
-    runner->clock_bg = sfClock_create();
-    runner->clock_p = sfClock_create();
+    default_value(runner, player);
     while (sfRenderWindow_isOpen(runner->windows)) {
         while (sfRenderWindow_pollEvent(runner->windows, &event))
             if (event.type == sfEvtClosed)
                 sfRenderWindow_close(runner->windows);
                 sfRenderWindow_clear(runner->windows, sfBlack);
-            game_launch(runner);
+            game_launch(runner, player);
         sfRenderWindow_display(runner->windows);
     }
+    printf("Score: %d\n", player->score);
 }
 
-int main()
+int main(int ac)
 {
-    background_s runner;
-    sfVideoMode mode = {1280, 720};
-    sfUint32 style = sfTitlebar | sfClose;
-    runner.windows = sfRenderWindow_create(mode, "My_runner", sfResize | style, NULL);
-    windows_is_open(&runner);
-    sfWindow_setFramerateLimit(runner.windows, 60);
-    sfWindow_setVerticalSyncEnabled(runner.windows, sfTrue);
-    return 0;
+    if (ac == 2)
+        info();
+    else {
+        background_s runner;
+        player_s player;
+        sfVideoMode mode = {1280, 720};
+        sfUint32 style = sfTitlebar | sfClose;
+        runner.windows = sfRenderWindow_create(mode, "My_runner", sfResize
+         | style, NULL);
+        sfWindow_setFramerateLimit(runner.windows, 60);
+        sfWindow_setVerticalSyncEnabled(runner.windows, sfTrue);
+        windows_is_open(&runner, &player);
+        return 0;
+    }
 }
