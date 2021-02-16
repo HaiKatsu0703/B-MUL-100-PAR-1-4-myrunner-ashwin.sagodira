@@ -64,11 +64,13 @@ void windows_is_open(background_s *runner, player_s *player)
         while (sfRenderWindow_pollEvent(runner->windows, &event))
             if (event.type == sfEvtClosed)
                 sfRenderWindow_close(runner->windows);
-                sfRenderWindow_clear(runner->windows, sfBlack);
+            sfRenderWindow_clear(runner->windows, sfBlack);
             game_launch(runner, player);
         sfRenderWindow_display(runner->windows);
     }
-    printf("Score: %d\n", player->score);
+    my_putstr("Score: ");
+    my_put_nbr(player->score);
+
 }
 
 int main(int ac)

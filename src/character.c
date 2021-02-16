@@ -19,7 +19,7 @@ void animated_p(player_s *player)
 
 void jump(player_s *player)
 {
-    printf("caca");
+    my_putstr("caca");
     while (sfTime_asSeconds(sfClock_getElapsedTime(player->clock_jump))
      > 0.00000000001) {
         if (player->status == 0)

@@ -3,7 +3,8 @@ SRC =	main.c	\
 		src/background.c	\
 		src/character.c	\
 		src/mob.c	\
-		src/my_putstr.c
+		src/my_putstr.c	\
+		src/my_put_nbr.c
 
 OBJ = $(SRC)
 
