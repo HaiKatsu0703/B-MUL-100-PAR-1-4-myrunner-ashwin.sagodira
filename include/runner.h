@@ -24,10 +24,6 @@
 #include <SFML/System/Types.h>
 
 typedef struct background_t {
-    int speed_backclouds;
-    int speed_bg;
-    int offset_m;
-    int speed_clouds;
     sfRenderWindow *windows;
     sfClock *clock_bg;
     sfClock *clock_m;
@@ -48,6 +44,10 @@ typedef struct background_t {
     sfSprite *sprt_backcloud;
     sfFont  *font;
     sfText *text;
+    int speed_backclouds;
+    int speed_bg;
+    int offset_m;
+    int speed_clouds;
 }background_s;
 
 typedef struct player_t {

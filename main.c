@@ -68,8 +68,7 @@ void windows_is_open(background_s *runner, player_s *player)
             game_launch(runner, player);
         sfRenderWindow_display(runner->windows);
     }
-    my_putstr("Score: ");
-    my_put_nbr(player->score);
+    //my_put_nbr(player->score);
 
 }
 
